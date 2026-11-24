@@ -65,6 +65,11 @@ set -euo pipefail
 export PATH=/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:\$PATH
 cd "$APP_DIR"
 
+# npm 10 here strips the libc fields npm 11 writes on the laptop, so every
+# remote npm install leaves package-lock.json dirty and the next pull refuses.
+# The committed lockfile is the source of truth: drop that drift first.
+git checkout -- package-lock.json
+
 echo "-> git pull"
 git pull --ff-only origin main
 
