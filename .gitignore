@@ -23,12 +23,6 @@ next-env.d.ts
 .DS_Store
 _old/
 
-# Oddyssey food auto-pull artifacts (local only)
-data/oddyssey-food/pulls/
-
-# Oddyssey Noir promo report snapshots (parsed tally, written by /api/oddyssey-noir/promo-report/persist)
-data/oddyssey-noir/audit/
-
 # Forest House crew registrations (runtime data — seeded from seed.json)
 data/forest-house/crew.json
 
@@ -38,5 +32,5 @@ data/forest-house/run-of-show/
 # Square auth state — session cookies, never commit
 data/.square-auth.json
 
-# Square scrape outputs (local only — deployed scraper writes its own)
-data/oddyssey-square/
+# Data left from the closed Oddyssey engagement (code removed Nov 23 2026); kept on disk, never committed
+data/oddyssey*/

@@ -10,22 +10,6 @@ const PUBLIC_PATHS = ["/", "/login", "/privacy", "/terms", "/sms", "/pitch", "/b
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Oddyssey engagement decommissioned (2026-06-03, Brandon offboarded).
-  // Take the entire Go Run Rabbit-hosted Oddyssey tree offline — brand
-  // wireframe, Manor/Noir flagship builds, pitch/audit decks, and the
-  // now-defunct admin/ops tools. 404 the whole tree. Reversible: delete
-  // this block. NOTE: the client's real venue site (oddysseylv.com) is a
-  // separate property and is intentionally untouched. /api/oddyssey-*
-  // backends are not matched (they start with /api).
-  if (
-    pathname === "/oddyssey" ||
-    pathname.startsWith("/oddyssey/") ||
-    pathname.startsWith("/oddyssey-manor") ||
-    pathname.startsWith("/oddyssey-noir")
-  ) {
-    return new NextResponse(null, { status: 404 });
-  }
-
   // Public routes — no auth needed
   if (PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"))) {
     return NextResponse.next();
