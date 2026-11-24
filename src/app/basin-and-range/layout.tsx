@@ -5,14 +5,12 @@ const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600", "700"],
 });
 
 const epilogue = Epilogue({
   variable: "--font-epilogue",
   subsets: ["latin"],
   display: "swap",
-  weight: ["700", "800", "900"],
 });
 
 export const metadata: Metadata = {

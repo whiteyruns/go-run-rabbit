@@ -17,10 +17,8 @@ const BodySchema = z.object({
     .max(100, "Too many recipients"),
 });
 
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { slug: string } },
-) {
+export async function POST(request: NextRequest, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   if (!(await isFhAdminFromRequest(request))) {
     return NextResponse.json(
       { ok: false, error: "Unauthorized" },

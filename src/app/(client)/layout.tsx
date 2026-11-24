@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 
@@ -14,9 +15,9 @@ export default async function ClientLayout({
       <nav className="border-b border-gray-800 bg-gray-950">
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <a href="/">
+            <Link href="/">
               <img src="/logo.png" alt="Go Run Rabbit" className="h-8 opacity-80 hover:opacity-100 transition-opacity" />
-            </a>
+            </Link>
             <span className="text-amber-500 text-xs font-bold tracking-widest uppercase">Corner Bar Management</span>
           </div>
           <div className="flex items-center gap-6 text-sm">

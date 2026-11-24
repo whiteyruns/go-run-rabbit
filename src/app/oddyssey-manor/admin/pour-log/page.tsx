@@ -28,11 +28,12 @@ function todayInLasVegas(): string {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-export default async function PourLogPage({
-  searchParams,
-}: {
-  searchParams: { date?: string };
-}) {
+export default async function PourLogPage(
+  props: {
+    searchParams: Promise<{ date?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const dateParam = searchParams?.date;
   const targetDate = dateParam && DATE_RE.test(dateParam) ? dateParam : todayInLasVegas();
   const theme = defaultThemeForDate(targetDate) ?? 'LG';

@@ -21,11 +21,12 @@ function isKind(v: unknown): v is SponsorKind {
   return v === 'tequila' || v === 'champagne';
 }
 
-export default async function DraftPage({
-  searchParams,
-}: {
-  searchParams: { brand?: string; kind?: string; from?: string; to?: string };
-}) {
+export default async function DraftPage(
+  props: {
+    searchParams: Promise<{ brand?: string; kind?: string; from?: string; to?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const brand = (searchParams?.brand ?? '').trim();
   const kindRaw = searchParams?.kind ?? '';
   const from = searchParams?.from ?? '';

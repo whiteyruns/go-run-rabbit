@@ -7,10 +7,11 @@ import { getFeaturedEvent } from "@/components/oddyssey/featured-events";
 // the root "%s | Go Run Rabbit" template out of event share previews.
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const event = getFeaturedEvent(params.slug);
   if (!event) {
     return {

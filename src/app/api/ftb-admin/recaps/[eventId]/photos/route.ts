@@ -42,10 +42,8 @@ function sanitizeSlug(raw: string): string {
 }
 
 // POST — upload photo, resize via sips, attach to recap
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -138,10 +136,8 @@ export async function POST(
 }
 
 // DELETE — remove photo from a slot (body: { slot, slug })
-export async function DELETE(
-  req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

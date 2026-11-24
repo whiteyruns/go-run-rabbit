@@ -8,11 +8,12 @@ import { EditorialClient } from "./EditorialClient";
 
 export const dynamic = "force-dynamic";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { eventId: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ eventId: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const bundle = await loadRecap(params.eventId);
   if (!bundle) return { title: "Feed The Block — Recap" };
 
@@ -57,11 +58,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function EditorialRecapPage({
-  params,
-}: {
-  params: { eventId: string };
-}) {
+export default async function EditorialRecapPage(
+  props: {
+    params: Promise<{ eventId: string }>;
+  }
+) {
+  const params = await props.params;
   const bundle = await loadRecap(params.eventId);
   if (!bundle) notFound();
 

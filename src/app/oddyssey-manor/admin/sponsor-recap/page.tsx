@@ -42,11 +42,12 @@ function shiftWeek(start: string, days: number): string {
   return `${yy}-${mm}-${dd}`;
 }
 
-export default async function SponsorRecapIndexPage({
-  searchParams,
-}: {
-  searchParams: { week?: string };
-}) {
+export default async function SponsorRecapIndexPage(
+  props: {
+    searchParams: Promise<{ week?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const weekAnchor =
     searchParams?.week && isValidDate(searchParams.week)
       ? searchParams.week

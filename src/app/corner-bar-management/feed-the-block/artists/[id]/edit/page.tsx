@@ -4,11 +4,12 @@ import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/auth";
 import { ArtistForm, type ArtistFormValues } from "../../ArtistForm";
 
-export default async function EditArtistPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default async function EditArtistPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await getSession();
   if (!session || session.role !== "admin") redirect("/login");
 

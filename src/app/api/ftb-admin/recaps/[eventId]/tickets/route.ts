@@ -11,10 +11,8 @@ async function requireAdmin() {
   return session;
 }
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -56,10 +54,8 @@ export async function POST(
   return NextResponse.json({ tickets: aggregate });
 }
 
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function DELETE(_req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

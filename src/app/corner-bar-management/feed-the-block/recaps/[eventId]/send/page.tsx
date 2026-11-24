@@ -6,11 +6,12 @@ import { SendClient } from "./SendClient";
 
 export const dynamic = "force-dynamic";
 
-export default async function SendRecapPage({
-  params,
-}: {
-  params: { eventId: string };
-}) {
+export default async function SendRecapPage(
+  props: {
+    params: Promise<{ eventId: string }>;
+  }
+) {
+  const params = await props.params;
   const session = await getSession();
   if (!session || session.role !== "admin") redirect("/login");
 

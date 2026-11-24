@@ -47,11 +47,12 @@ export const metadata: Metadata = {
 
 export const dynamic = 'force-dynamic';
 
-export default async function WeekendRecapPage({
-  searchParams,
-}: {
-  searchParams: { weekend?: string };
-}) {
+export default async function WeekendRecapPage(
+  props: {
+    searchParams: Promise<{ weekend?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const friday =
     searchParams?.weekend && isValidDate(searchParams.weekend)
       ? searchParams.weekend

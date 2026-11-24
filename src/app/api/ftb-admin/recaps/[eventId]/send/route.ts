@@ -16,10 +16,8 @@ interface Recipient {
   group?: string;
 }
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function POST(req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

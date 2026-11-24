@@ -8,10 +8,8 @@ async function requireAdmin() {
   return session;
 }
 
-export async function GET(
-  _req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function GET(_req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -23,10 +21,8 @@ export async function GET(
   return NextResponse.json({ recap });
 }
 
-export async function PATCH(
-  req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -56,10 +52,8 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  _req: NextRequest,
-  { params }: { params: { eventId: string } },
-) {
+export async function DELETE(_req: NextRequest, props: { params: Promise<{ eventId: string }> }) {
+  const params = await props.params;
   if (!(await requireAdmin())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
