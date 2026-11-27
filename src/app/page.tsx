@@ -98,9 +98,9 @@ type Case = {
 
 const CASES: Case[] = [
   {
-    category: "Website + hospitality software",
+    category: "Hospitality ops platform + SEO",
     title: "Corner Bar",
-    body: "A discovery site for Corner Bar's nine Downtown Las Vegas rooms, backed by a private ops dashboard: POS analytics, case depletion modeling and sponsorship pitch generation.",
+    body: "The back office for Corner Bar's nine Downtown venues: press, sales pipeline, SEO, reviews, menus and reservations in one dashboard, run by about 10 agents with a person approving every send. In one month, Doberman went from 4 to 10 page-one Google rankings, four of them #1.",
     slides: [
       { src: "/projects/cornerbar-home.jpg", alt: "cornerbar.ai homepage", position: "top" },
       { src: "/projects/cbm-dashboard.jpg", alt: "Corner Bar sponsorship dashboard" },
@@ -115,9 +115,9 @@ const CASES: Case[] = [
     tag: { text: "2026 target · 100K+ attendees", kind: "target" },
   },
   {
-    category: "Website + operations",
+    category: "Website + camp operating system",
     title: "Swan Forest",
-    body: "A full website for a Burning Man theme camp with two art cars, plus the private Ops Center that runs it for 220 members.",
+    body: "A full platform for a Burning Man theme camp with two art cars and 120+ members: member portal, Stripe, ACH and PayPal dues, a merch store with live UPS rates, a QuickBooks-synced budget, shift and transport scheduling with SMS reminders, and an Instagram scheduler.",
     slides: [
       { src: "/projects/swan-forest-home.jpg", alt: "swanforestcamp.com homepage", position: "center 30%" },
       { src: "/projects/swan-forest-portal.jpg", alt: "Swan Forest members portal dashboard", position: "top" },
@@ -127,12 +127,12 @@ const CASES: Case[] = [
     link: { href: "https://www.swanforestcamp.com", text: "swanforestcamp.com" },
   },
   {
-    category: "B2B platform",
+    category: "B2B sales platform",
     title: "F.E.E.D. — East Fremont District",
-    body: '"Rent an Entire Entertainment District." 16 venues, activation tiers and an inquiry pipeline.',
+    body: '"Rent an Entire Entertainment District." 13 venues, one contract, 100 to 15,000 guests. Landing pages built around CES, SEMA, NFR, F1 and re:Invent feed every inquiry into the cornerbar.ai pipeline, with a daily follow-up sequence and planner outreach behind it.',
     slides: [
+      { src: "/projects/efd-home.jpg", alt: "eastfremontdistrict.com homepage", position: "top" },
       { src: "/projects/feed-district-map.jpg", alt: "F.E.E.D. interactive district map", position: "top" },
-      { src: "/projects/efd.jpg", alt: "East Fremont District platform" },
     ],
     link: { href: "https://eastfremontdistrict.com", text: "eastfremontdistrict.com" },
   },
@@ -204,7 +204,7 @@ const ASSISTANTS = [
 
 const STATS: [string, string, string][] = [
   ["17", "", "Years in events"],
-  ["16", "", "District venues"],
+  ["13", "", "District venues"],
   ["150K", "+", "Festival attendees"],
   ["$400K", "", "Sponsorship secured"],
 ];
