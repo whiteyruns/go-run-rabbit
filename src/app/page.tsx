@@ -158,9 +158,9 @@ const CASES: Case[] = [
     link: { href: "https://prodigalswan.com", text: "prodigalswan.com" },
   },
   {
-    category: "Website + brand",
+    category: "Brand system + taproom platform",
     title: "The Annex",
-    body: "Brand system and website for a Great Frontier taproom steps from the University of Oregon, built from the venue's own door sign.",
+    body: "Brand system and website for Ninkasi Brewing's Eugene taproom, steps from the University of Oregon, pouring Ninkasi, Ecliptic and Incline. Behind it: Toast sales reporting, rebranded newsletters, a social media scheduler, event and private-event booking pages, and local SEO.",
     slides: [
       { src: "/projects/annex-home.jpg", alt: "The Annex website", position: "top" },
       { src: "/projects/annex-private-events.jpg", alt: "The Annex private events page", position: "top" },
