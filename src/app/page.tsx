@@ -165,7 +165,6 @@ const CASES: Case[] = [
       { src: "/projects/annex-home.jpg", alt: "The Annex website", position: "top" },
       { src: "/projects/annex-private-events.jpg", alt: "The Annex private events page", position: "top" },
     ],
-    tag: { text: "Live", kind: "live" },
     link: { href: "https://annexeugene.com", text: "annexeugene.com" },
   },
   {
@@ -214,7 +213,7 @@ const ASSISTANTS = [
 ];
 
 const STATS: [string, string, string][] = [
-  ["17", "", "Years in events"],
+  ["20", "", "Years in events"],
   ["13", "", "District venues"],
   ["150K", "+", "Festival attendees"],
   ["$400K", "", "Sponsorship secured"],
@@ -405,7 +404,7 @@ export default function HomePage() {
               </h2>
               <div className="flex max-w-[680px] flex-col gap-4 text-lg leading-relaxed text-[#A3A39E]">
                 <p className="m-0">
-                  I&apos;m Keith White. Seventeen years in hospitality and live events: Executive Director of Marketing at Wynn Resorts, VP of Marketing at Life is Beautiful, artist ops and venue launches at Hakkasan Group, national production at the Super Bowl, NBA All-Star and EDC.
+                  I&apos;m Keith White. Twenty years in hospitality and live events: Executive Director of Marketing at Wynn Resorts, VP of Marketing at Life is Beautiful, artist ops and venue launches at Hakkasan Group, national production at the Super Bowl, NBA All-Star and EDC.
                 </p>
                 <p className="m-0">
                   The tools I needed didn&apos;t exist, so I started building them. Go Run Rabbit is where the two meet. I&apos;m also a distance runner, which is where the name comes from.
