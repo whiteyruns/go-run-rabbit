@@ -189,7 +189,7 @@ const CASES: Case[] = [
 
 // White, single-color client logos (public/clients), sized by eye so each carries similar weight.
 const CLIENTS = [
-  { name: "El Bandido Yankee", src: "/clients/el-bandido-yankee.png", h: 44 },
+  { name: "El Bandido Yankee", src: "/clients/el-bandido-yankee.png", h: 52 },
   { name: "Corner Bar", src: "/clients/corner-bar.png", h: 26 },
   { name: "F.E.E.D. — East Fremont District", src: "/clients/feed.png", h: 22 },
   { name: "Forest House", src: "/clients/forest-house.png", h: 21 },
