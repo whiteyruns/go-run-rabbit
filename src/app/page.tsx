@@ -187,14 +187,15 @@ const CASES: Case[] = [
   },
 ];
 
-// White, single-color client logos (public/clients). El Bandido Yankee goes first once we have their logo file.
+// White, single-color client logos (public/clients), sized by eye so each carries similar weight.
 const CLIENTS = [
-  { name: "Corner Bar", src: "/clients/corner-bar.png", h: 30 },
+  { name: "El Bandido Yankee", src: "/clients/el-bandido-yankee.png", h: 44 },
+  { name: "Corner Bar", src: "/clients/corner-bar.png", h: 26 },
   { name: "F.E.E.D. — East Fremont District", src: "/clients/feed.png", h: 22 },
-  { name: "Forest House", src: "/clients/forest-house.png", h: 22 },
-  { name: "The Annex", src: "/clients/the-annex.png", h: 46 },
-  { name: "Pacwest Consulting Group", src: "/clients/pacwest.png", h: 52 },
-  { name: "The Vegas Venues", src: "/clients/vegas-venues.png", h: 46 },
+  { name: "Forest House", src: "/clients/forest-house.png", h: 21 },
+  { name: "The Annex", src: "/clients/the-annex.png", h: 38 },
+  { name: "Pacwest Consulting Group", src: "/clients/pacwest.png", h: 30 },
+  { name: "The Vegas Venues", src: "/clients/vegas-venues.png", h: 38 },
 ];
 
 const SERVICES = [
@@ -278,14 +279,20 @@ export default function HomePage() {
         <section aria-label="Clients" className="border-y border-[#333333] bg-[#1A1A1A]">
           <div className={`${wrap} flex flex-wrap items-center gap-6 py-7`}>
             <span className={`${label} flex-none text-sm text-[#A3A39E]`}>On the start line with</span>
-            <ul className="m-0 flex flex-[1_1_600px] list-none flex-wrap items-center justify-between gap-x-10 gap-y-6 p-0">
-              {CLIENTS.map((c) => (
-                <li key={c.name} className="flex h-16 items-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={c.src} alt={c.name} style={{ height: c.h }} className="block w-auto opacity-80 transition-opacity hover:opacity-100" />
-                </li>
-              ))}
-            </ul>
+            <div className="grr-marquee relative min-w-0 flex-[1_1_600px] overflow-hidden">
+              <div className="grr-marquee-track flex w-max items-center">
+                {[0, 1].map((copy) => (
+                  <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="m-0 flex list-none items-center gap-x-16 p-0 pr-16">
+                    {CLIENTS.map((c) => (
+                      <li key={c.name} className="flex h-16 shrink-0 items-center">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={c.src} alt={copy === 0 ? c.name : ""} style={{ height: c.h }} className="block w-auto opacity-80 transition-opacity hover:opacity-100" />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

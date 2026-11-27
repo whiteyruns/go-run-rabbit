@@ -30,3 +30,15 @@ body {
 .grr-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: grr-draw 1.6s cubic-bezier(.65,0,.35,1) .3s forwards; }
 @keyframes grr-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .grr-draw { animation: none; stroke-dashoffset: 0; } }
+
+/* Go Run Rabbit: client logo ticker (homepage) */
+.grr-marquee { -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.grr-marquee-track { animation: grr-marquee 40s linear infinite; }
+.grr-marquee:hover .grr-marquee-track { animation-play-state: paused; }
+@keyframes grr-marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .grr-marquee { -webkit-mask-image: none; mask-image: none; }
+  .grr-marquee-track { animation: none; width: auto; }
+  .grr-marquee-track > ul { flex-wrap: wrap; row-gap: 1.5rem; }
+  .grr-marquee-track > ul[aria-hidden] { display: none; }
+}
