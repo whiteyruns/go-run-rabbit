@@ -187,6 +187,16 @@ const CASES: Case[] = [
   },
 ];
 
+// White, single-color client logos (public/clients). El Bandido Yankee goes first once we have their logo file.
+const CLIENTS = [
+  { name: "Corner Bar", src: "/clients/corner-bar.png", h: 30 },
+  { name: "F.E.E.D. — East Fremont District", src: "/clients/feed.png", h: 22 },
+  { name: "Forest House", src: "/clients/forest-house.png", h: 22 },
+  { name: "The Annex", src: "/clients/the-annex.png", h: 46 },
+  { name: "Pacwest Consulting Group", src: "/clients/pacwest.png", h: 52 },
+  { name: "The Vegas Venues", src: "/clients/vegas-venues.png", h: 46 },
+];
+
 const SERVICES = [
   ["01", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · Forest House"],
   ["02", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
@@ -264,17 +274,18 @@ export default function HomePage() {
           </div>
         </header>
 
-        {/* CLIENTS — placeholders until logos are approved */}
+        {/* CLIENTS */}
         <section aria-label="Clients" className="border-y border-[#333333] bg-[#1A1A1A]">
           <div className={`${wrap} flex flex-wrap items-center gap-6 py-7`}>
             <span className={`${label} flex-none text-sm text-[#A3A39E]`}>On the start line with</span>
-            <div className="grid flex-[1_1_600px] grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-3">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className={`${label} flex h-16 items-center justify-center border-2 border-dashed border-[#3A3A38] text-xs text-[#A3A39E]`}>
-                  [Client logo]
-                </div>
+            <ul className="m-0 flex flex-[1_1_600px] list-none flex-wrap items-center justify-between gap-x-10 gap-y-6 p-0">
+              {CLIENTS.map((c) => (
+                <li key={c.name} className="flex h-16 items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.src} alt={c.name} style={{ height: c.h }} className="block w-auto opacity-80 transition-opacity hover:opacity-100" />
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
@@ -413,7 +424,7 @@ export default function HomePage() {
           <div className={`${wrap} py-20`}>
             <figure className="m-0 flex flex-wrap justify-between gap-8 border-t-2 border-[#F4F4F1] pt-6">
               <blockquote className={`${expanded} m-0 flex-[999_1_560px] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15]`}>
-                &ldquo;Keith knows which Las Vegas rooms move tequila and how to get us in them. He put our marketing budget where it actually showed up on menus and at events, and handled the venue side so we didn&apos;t have to.&rdquo;
+                &ldquo;Keith knows the Las Vegas nightlife scene inside out. He turned our marketing budget into Las Vegas events people actually showed up for, and handled the production side so we didn&apos;t have to.&rdquo;
               </blockquote>
               <figcaption className={`${label} flex-[1_1_220px] text-sm text-[#A3A39E]`}>
                 Jess Larsen
