@@ -109,8 +109,9 @@ const CASES: Case[] = [
     title: "Corner Bar",
     body: "The back office for Corner Bar's nine Downtown venues: press, sales pipeline, SEO, reviews, menus and reservations in one dashboard, run by about 10 agents with a person approving every send. In one month, Doberman went from 4 to 10 page-one Google rankings, four of them #1.",
     slides: [
-      { src: "/projects/cornerbar-home.jpg", alt: "cornerbar.ai homepage", position: "top" },
-      { src: "/projects/cbm-dashboard.jpg", alt: "Corner Bar sponsorship dashboard" },
+      { src: "/projects/cornerbar-home-2026.jpg", alt: "cornerbar.ai homepage", position: "top" },
+      { src: "/projects/cornerbar-overview-2026.jpg", alt: "cornerbar.ai team dashboard overview, lead and guest names blurred", position: "top left" },
+      { src: "/projects/cornerbar-ops-2026.jpg", alt: "cornerbar.ai Operations: press, sales, SEO, reviews, venues, reports and agents", position: "top" },
     ],
     link: { href: "https://cornerbar.ai", text: "cornerbar.ai" },
   },
@@ -152,7 +153,8 @@ const CASES: Case[] = [
     title: "Prodigal Swan",
     body: "Fire-breathing, LED-lit art car: design, fabrication, playa logistics and a booking site.",
     slides: [
-      { src: "/projects/prodigal-swan-site.jpg", alt: "prodigalswan.com homepage", position: "top" },
+      { src: "/projects/prodigal-swan-home-2026.jpg", alt: "prodigalswan.com homepage", position: "top" },
+      { src: "/projects/prodigal-swan-engineering-2026.jpg", alt: "prodigalswan.com engineering page with fire and propane schematics", position: "top" },
       { src: "/projects/prodigal-swan.jpg", alt: "Prodigal Swan art car" },
     ],
     link: { href: "https://prodigalswan.com", text: "prodigalswan.com" },
