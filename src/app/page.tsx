@@ -131,7 +131,7 @@ const CASES: Case[] = [
     title: "F.E.E.D. — East Fremont District",
     body: '"Rent an Entire Entertainment District." 13 venues, one contract, 100 to 15,000 guests. Landing pages built around CES, SEMA, NFR, F1 and re:Invent feed every inquiry into the cornerbar.ai pipeline, with a daily follow-up sequence and planner outreach behind it.',
     slides: [
-      { src: "/projects/efd-home.jpg", alt: "eastfremontdistrict.com homepage", position: "top" },
+      { src: "/projects/efd-home-2.jpg", alt: "eastfremontdistrict.com homepage", position: "top" },
       { src: "/projects/feed-district-map.jpg", alt: "F.E.E.D. interactive district map", position: "top" },
     ],
     link: { href: "https://eastfremontdistrict.com", text: "eastfremontdistrict.com" },
