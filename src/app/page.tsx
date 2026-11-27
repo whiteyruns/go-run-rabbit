@@ -98,6 +98,13 @@ type Case = {
 
 const CASES: Case[] = [
   {
+    category: "Production",
+    title: "Feed the Block",
+    body: "Concert series with Marshmello, Gryffin and Diplo, backed by a $400K municipal sponsorship.",
+    slides: [{ src: "/projects/feed-the-block.jpg", alt: "Feed the Block concert" }],
+    tag: { text: "2026 target · 100K+ attendees", kind: "target" },
+  },
+  {
     category: "Hospitality ops platform + SEO",
     title: "Corner Bar",
     body: "The back office for Corner Bar's nine Downtown venues: press, sales pipeline, SEO, reviews, menus and reservations in one dashboard, run by about 10 agents with a person approving every send. In one month, Doberman went from 4 to 10 page-one Google rankings, four of them #1.",
@@ -106,25 +113,6 @@ const CASES: Case[] = [
       { src: "/projects/cbm-dashboard.jpg", alt: "Corner Bar sponsorship dashboard" },
     ],
     link: { href: "https://cornerbar.ai", text: "cornerbar.ai" },
-  },
-  {
-    category: "Production",
-    title: "Feed the Block",
-    body: "Concert series with Marshmello, Gryffin and Diplo, backed by a $400K municipal sponsorship.",
-    slides: [{ src: "/projects/feed-the-block.jpg", alt: "Feed the Block concert" }],
-    tag: { text: "2026 target · 100K+ attendees", kind: "target" },
-  },
-  {
-    category: "Website + camp operating system",
-    title: "Swan Forest",
-    body: "A full platform for a Burning Man theme camp with two art cars and 120+ members: member portal, Stripe, ACH and PayPal dues, a merch store with live UPS rates, a QuickBooks-synced budget, shift and transport scheduling with SMS reminders, and an Instagram scheduler.",
-    slides: [
-      { src: "/projects/swan-forest-home.jpg", alt: "swanforestcamp.com homepage", position: "center 30%" },
-      { src: "/projects/swan-forest-portal.jpg", alt: "Swan Forest members portal dashboard", position: "top" },
-      { src: "/projects/swan-forest-ops-blurred.jpg", alt: "Swan Forest Ops Center dashboard, member details blurred", position: "top left" },
-      { src: "/projects/swan-forest-admin.jpg", alt: "Swan Forest camp map and admin view" },
-    ],
-    link: { href: "https://www.swanforestcamp.com", text: "swanforestcamp.com" },
   },
   {
     category: "B2B sales platform",
@@ -146,6 +134,18 @@ const CASES: Case[] = [
       { src: "/projects/forest-house.jpg", alt: "ForestHouse art car" },
     ],
     link: { href: "https://www.foresthou.se", text: "foresthou.se" },
+  },
+  {
+    category: "Website + camp operating system",
+    title: "Swan Forest",
+    body: "A full platform for a Burning Man theme camp with two art cars and 120+ members: member portal, Stripe, ACH and PayPal dues, a merch store with live UPS rates, a QuickBooks-synced budget, shift and transport scheduling with SMS reminders, and an Instagram scheduler.",
+    slides: [
+      { src: "/projects/swan-forest-home.jpg", alt: "swanforestcamp.com homepage", position: "center 30%" },
+      { src: "/projects/swan-forest-portal.jpg", alt: "Swan Forest members portal dashboard", position: "top" },
+      { src: "/projects/swan-forest-ops-blurred.jpg", alt: "Swan Forest Ops Center dashboard, member details blurred", position: "top left" },
+      { src: "/projects/swan-forest-admin.jpg", alt: "Swan Forest camp map and admin view" },
+    ],
+    link: { href: "https://www.swanforestcamp.com", text: "swanforestcamp.com" },
   },
   {
     category: "Website + fabrication",
@@ -198,11 +198,12 @@ const CLIENTS = [
 ];
 
 const SERVICES = [
-  ["01", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · ForestHouse"],
-  ["02", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
-  ["03", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
-  ["04", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
+  ["01", "Brand activations", "Brands in front of people in the venues where they drink: booth design, product demos, staff training, setup and breakdown, with our partner Experiential House.", "El Bandido Yankee"],
+  ["02", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · ForestHouse"],
+  ["03", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
+  ["04", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
   ["05", "Assistants + automation", "Voice and text assistants that take notes, answer questions and book reservations. A person approves what goes out.", "Jack · Rabbit Vault"],
+  ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
 ];
 
 const ASSISTANTS = [
@@ -241,7 +242,7 @@ export default function HomePage() {
             <img src="/brand/grr-lockup-white-on-dark.svg" alt="Go Run Rabbit" className="block h-[34px] w-auto" />
           </Link>
           <div className="flex flex-wrap items-center gap-6 md:gap-7">
-            {[["#work", "Work"], ["#services", "Services"], ["#assistants", "Assistants"], ["#about", "About"]].map(([href, text]) => (
+            {[["#activations", "Activations"], ["#work", "Work"], ["#services", "Services"], ["#assistants", "Assistants"], ["#about", "About"]].map(([href, text]) => (
               <a key={href} href={href} className={`${label} hidden text-[15px] text-[#F4F4F1] no-underline hover:text-[#FF7A33] sm:inline`}>
                 {text}
               </a>
@@ -295,6 +296,59 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ACTIVATIONS — brand activations with Experiential House */}
+        <section id="activations" className={`${wrap} pt-24`}>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <div className="flex flex-col justify-between gap-10 bg-[#FF5B00] p-8 text-[#0E0E0E] md:p-10">
+              <div>
+                <span className={`${label} text-sm`}>New · with Experiential House</span>
+                <h2 className={`${display} mt-3 break-words text-[clamp(1.75rem,6.4vw,2.5rem)] leading-[0.98] lg:text-[clamp(1.9rem,2.5vw,2.6rem)]`}>
+                  Brand activations, start to finish.
+                </h2>
+                <p className="mb-0 mt-6 text-lg leading-relaxed">
+                  We put brands in front of people in the venues where they drink. Booth design, product demos, staff training, setup and breakdown, handled with our partner Experiential House.
+                </p>
+              </div>
+              <a href="#contact" className={`${label} inline-flex min-h-12 items-center gap-2.5 self-start bg-[#0E0E0E] px-5 py-3 text-base text-[#F4F4F1] no-underline hover:bg-[#1A1A1A]`}>
+                Plan an activation <Arrow />
+              </a>
+            </div>
+            <div className="flex min-w-0 flex-col border-t-2 border-[#F4F4F1] pt-6">
+              <span className={`${label} text-sm text-[#FF5B00]`}>Partner</span>
+              <h3 className={`${expanded} mb-3 mt-2 text-[28px] leading-[1.1]`}>Experiential House</h3>
+              <p className="m-0 max-w-2xl text-lg leading-relaxed text-[#A3A39E]">
+                Experiential House builds and runs the activation. Go Run Rabbit finds the venue and sets the run of show.
+              </p>
+              <div className="mt-8 grid gap-8 sm:grid-cols-2">
+                {[
+                  ["Go Run Rabbit", ["Finds the right Las Vegas venue", "Sets the run of show"]],
+                  ["Experiential House", ["Booth and activation design", "Product demos and staff training", "Storage, setup and breakdown"]],
+                ].map(([who, items]) => (
+                  <div key={who as string} className="border-t border-[#333333] pt-3">
+                    <div className={`${label} text-[13px] text-[#A3A39E]`}>{who as string}</div>
+                    <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0 text-base">
+                      {(items as string[]).map((it) => (
+                        <li key={it} className="flex gap-2.5">
+                          <span aria-hidden="true" className="text-[#FF5B00]">—</span>
+                          {it}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-wrap items-center gap-6 border-t-2 border-[#F4F4F1] pt-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/clients/el-bandido-yankee.png" alt="El Bandido Yankee" className="block h-14 w-auto" />
+                <p className="m-0 min-w-0 flex-[1_1_280px] text-base leading-relaxed">
+                  <span className={`${label} mr-2 text-[13px] text-[#FF5B00]`}>Example</span>
+                  El Bandido Yankee tequila, placed in Las Vegas venues by Go Run Rabbit and activated with Experiential House.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* WORK */}
         <section id="work" className={`${wrap} py-24`}>
           <SectionHead split="Results" title="Recent work" />
@@ -327,7 +381,7 @@ export default function HomePage() {
         {/* SERVICES — results-board list */}
         <section id="services" className="bg-[#1A1A1A]">
           <div className={`${wrap} py-24`}>
-            <SectionHead split="Disciplines" title="What you can hire us for" sub="Five ways in. Most clients start with one and end up using three." />
+            <SectionHead split="Disciplines" title="What you can hire us for" sub="Six ways in. Most clients start with one and end up using three." />
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse">
                 <thead>
