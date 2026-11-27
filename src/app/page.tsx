@@ -138,12 +138,12 @@ const CASES: Case[] = [
   },
   {
     category: "Website + mobile stage",
-    title: "Forest House",
+    title: "ForestHouse",
     body: "The two-story art car stage of Fremont East: 25 ft tall, 30,000 live-mapped LED pixels, 30 kW onboard power. Main stage at Feed the Block, with a new website to book it.",
     slides: [
       { src: "/projects/forest-house-site.jpg", alt: "foresthou.se homepage", position: "top" },
       { src: "/projects/forest-house-team.jpg", alt: "foresthou.se team page", position: "top" },
-      { src: "/projects/forest-house.jpg", alt: "Forest House art car" },
+      { src: "/projects/forest-house.jpg", alt: "ForestHouse art car" },
     ],
     link: { href: "https://www.foresthou.se", text: "foresthou.se" },
   },
@@ -192,14 +192,14 @@ const CLIENTS = [
   { name: "El Bandido Yankee", src: "/clients/el-bandido-yankee.png", h: 52 },
   { name: "Corner Bar", src: "/clients/corner-bar.png", h: 26 },
   { name: "F.E.E.D. — East Fremont District", src: "/clients/feed.png", h: 22 },
-  { name: "Forest House", src: "/clients/forest-house.png", h: 21 },
+  { name: "ForestHouse", src: "/clients/forest-house.png", h: 21 },
   { name: "The Annex", src: "/clients/the-annex.png", h: 38 },
   { name: "Pacwest Consulting Group", src: "/clients/pacwest.png", h: 30 },
   { name: "The Vegas Venues", src: "/clients/vegas-venues.png", h: 38 },
 ];
 
 const SERVICES = [
-  ["01", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · Forest House"],
+  ["01", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · ForestHouse"],
   ["02", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
   ["03", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
   ["04", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
@@ -489,7 +489,7 @@ export default function HomePage() {
             <div className="flex flex-col gap-2.5 text-[15px]">
               <span className={`${label} text-[13px] text-[#A3A39E]`}>Projects</span>
               <a href="https://www.swanforestcamp.com" target="_blank" rel="noopener noreferrer" className="text-[#F4F4F1] hover:text-[#FF7A33]">Swan Forest Camp</a>
-              <a href="https://www.foresthou.se" target="_blank" rel="noopener noreferrer" className="text-[#F4F4F1] hover:text-[#FF7A33]">Forest House</a>
+              <a href="https://www.foresthou.se" target="_blank" rel="noopener noreferrer" className="text-[#F4F4F1] hover:text-[#FF7A33]">ForestHouse</a>
               <a href="https://eastfremontdistrict.com" target="_blank" rel="noopener noreferrer" className="text-[#F4F4F1] hover:text-[#FF7A33]">F.E.E.D. — East Fremont District</a>
             </div>
             <div className="flex flex-col gap-2.5 text-[15px]">
