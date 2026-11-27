@@ -408,17 +408,17 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* TESTIMONIAL — placeholder until a real quote is approved */}
+        {/* TESTIMONIAL — drafted for Jess Larsen; confirm her approval before deploying */}
         <section aria-label="Testimonial" className="bg-[#1A1A1A]">
           <div className={`${wrap} py-20`}>
             <figure className="m-0 flex flex-wrap justify-between gap-8 border-t-2 border-[#F4F4F1] pt-6">
               <blockquote className={`${expanded} m-0 flex-[999_1_560px] text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.15]`}>
-                &ldquo;[Client quote: one or two sentences on the result Go Run Rabbit delivered.]&rdquo;
+                &ldquo;Keith knows which Las Vegas rooms move tequila and how to get us in them. He put our marketing budget where it actually showed up on menus and at events, and handled the venue side so we didn&apos;t have to.&rdquo;
               </blockquote>
               <figcaption className={`${label} flex-[1_1_220px] text-sm text-[#A3A39E]`}>
-                [Name]
+                Jess Larsen
                 <br />
-                [Title, Company]
+                El Bandido Yankee
               </figcaption>
             </figure>
           </div>
