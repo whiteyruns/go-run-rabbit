@@ -256,8 +256,21 @@ export default function HomePage() {
       </nav>
 
       <main>
-        {/* HERO */}
-        <header className={`${wrap} flex flex-wrap items-center gap-14 pb-24 pt-20 md:pt-28`}>
+        {/* HERO — Keith's Red Rock photo, toned ink to signal orange */}
+        <div className="relative overflow-hidden bg-[#0E0E0E]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero/red-rock-storm.jpg"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[62%_45%]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(14,14,14,0.94)_0%,rgba(14,14,14,0.78)_40%,rgba(14,14,14,0.3)_100%),linear-gradient(180deg,rgba(14,14,14,0.35)_0%,rgba(14,14,14,0)_25%,rgba(14,14,14,0)_60%,#0E0E0E_100%)] max-md:bg-[linear-gradient(180deg,rgba(14,14,14,0.82)_0%,rgba(14,14,14,0.72)_70%,#0E0E0E_100%)]"
+          />
+        <header className={`${wrap} relative flex flex-wrap items-center gap-14 pb-24 pt-20 md:pt-28`}>
           <div className="min-w-0 flex-[999_1_560px]">
             <span className={`${label} text-sm text-[#FF5B00]`}>Las Vegas · Events + software</span>
             <h1 className={`${display} mt-4 text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.92]`}>
@@ -265,7 +278,7 @@ export default function HomePage() {
               <br />
               the pace.
             </h1>
-            <p className="mb-10 mt-7 max-w-xl text-xl leading-relaxed text-[#A3A39E]">
+            <p className="mb-10 mt-7 max-w-xl text-xl leading-relaxed text-[#C9C9C4]">
               Go Run Rabbit produces events for hospitality groups and live brands, then builds the software that keeps them selling. In a race, the rabbit is the pacer. That&apos;s the job.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -273,10 +286,11 @@ export default function HomePage() {
               <a href="#work" className={btnSecondary}>See the work</a>
             </div>
           </div>
-          <div className="flex min-w-0 flex-[1_1_320px] justify-center">
+          <div className="flex min-w-0 flex-[1_1_320px] justify-center md:translate-y-[76px]">
             <PulseMark width={460} animate />
           </div>
         </header>
+        </div>
 
         {/* CLIENTS */}
         <section aria-label="Clients" className="border-y border-[#333333] bg-[#1A1A1A]">
