@@ -16,7 +16,7 @@ export default async function ClientLayout({
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/">
-              <img src="/logo.png" alt="Go Run Rabbit" className="h-8 opacity-80 hover:opacity-100 transition-opacity" />
+              <img src="/brand/grr-lockup-white-on-dark.svg" alt="Go Run Rabbit" className="block h-7 w-auto opacity-80 hover:opacity-100 transition-opacity" />
             </Link>
             <span className="text-amber-500 text-xs font-bold tracking-widest uppercase">Corner Bar Management</span>
           </div>
