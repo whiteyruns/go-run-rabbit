@@ -189,6 +189,14 @@ const CASES: Case[] = [
   },
 ];
 
+// Homepage shows these six, in this order. The rest stay in CASES so they can be swapped back in.
+const FEATURED = ["Feed the Block", "Swan Forest", "ForestHouse", "The Annex", "Prodigal Swan", "The Vegas Venues"];
+const WORK = FEATURED.map((t) => {
+  const c = CASES.find((x) => x.title === t);
+  if (!c) throw new Error(`Featured case not found: ${t}`);
+  return c;
+});
+
 // White, single-color client logos (public/clients), sized by eye so each carries similar weight.
 const CLIENTS = [
   { name: "El Bandido Yankee", src: "/clients/el-bandido-yankee.png", h: 52 },
@@ -370,9 +378,9 @@ export default function HomePage() {
         {/* WORK */}
         <section id="work" className={`${wrap} py-24`}>
           <SectionHead split="Results" title="Recent work" />
-          <WorkRing items={CASES.map((c) => ({ title: c.title, category: c.category, src: c.slides[0].src }))} />
+          <WorkRing items={WORK.map((c) => ({ title: c.title, category: c.category, src: c.slides[0].src }))} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-14">
-            {CASES.map((c, i) => (
+            {WORK.map((c, i) => (
               <article key={c.title} id={`case-${i}`} className="flex min-w-0 flex-col">
                 <CaseSlider slides={c.slides} />
                 <div className={`${label} flex justify-between gap-3 border-b-2 border-[#F4F4F1] py-2.5 text-[13px]`}>
