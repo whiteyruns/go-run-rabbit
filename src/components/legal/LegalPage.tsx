@@ -1,42 +1,58 @@
 import Link from "next/link";
-import { Manrope } from "next/font/google";
+import { Archivo, Archivo_Narrow } from "next/font/google";
 import type { ReactNode } from "react";
 
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+// Go Run Rabbit design system (same tokens as the homepage): night theme, signal orange #FF5B00 as the only brand color.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
+const archivoNarrow = Archivo_Narrow({ subsets: ["latin"], variable: "--font-archivo-narrow" });
 
-// Shared shell for gorunrabbit.com's Privacy, Terms and SMS pages (matches the homepage look).
+const label = "font-[family-name:var(--font-archivo-narrow)] font-bold uppercase tracking-[0.02em]";
+const wrap = "mx-auto w-full max-w-3xl px-6";
+const navLink = `${label} text-[#F4F4F1] no-underline hover:text-[#FF7A33]`;
+// Typography for the page body, applied to whatever the page passes in.
+const prose = [
+  "space-y-10 text-base leading-relaxed text-[#A3A39E]",
+  "[&_h2]:mb-3 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-[#F4F4F1] [&_h2]:[font-stretch:125%]",
+  "[&_h3]:mb-2 [&_h3]:mt-5 [&_h3]:font-bold [&_h3]:text-[#F4F4F1]",
+  "[&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_li]:marker:text-[#FF5B00]",
+  "[&_strong]:text-[#F4F4F1]",
+  "[&_a]:text-[#F4F4F1] [&_a]:underline [&_a]:decoration-[#FF5B00] [&_a]:decoration-2 [&_a]:underline-offset-4 [&_a:hover]:text-[#FF7A33]",
+].join(" ");
+
+// Shared shell for gorunrabbit.com's Privacy, Terms and SMS pages.
+// The /sms, /terms and /privacy links must stay exactly as linked (Twilio review).
 export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
   return (
-    <div className={`${manrope.variable} min-h-screen flex flex-col bg-[#0e0e11] text-[#f3f0f4] font-[var(--font-manrope),system-ui,sans-serif]`}>
-      <header className="border-b border-[#48474b]/20">
-        <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
-          <Link href="/" className="hover:opacity-80 transition-opacity">
+    <div className={`${archivo.variable} ${archivoNarrow.variable} flex min-h-screen flex-col bg-[#0E0E0E] font-[family-name:var(--font-archivo)] text-[#F4F4F1] selection:bg-[#FF5B00] selection:text-[#0E0E0E]`}>
+      <header className="border-b border-[#333333]">
+        <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-4`}>
+          <Link href="/" className="block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/grr-lockup-white-on-dark.svg" alt="Go Run Rabbit" className="block h-7 w-auto" />
           </Link>
-          <nav className="flex gap-5 text-xs uppercase tracking-[0.15em]">
-            <Link href="/sms" className="text-[#acaaae] hover:text-[#00eefc]">SMS</Link>
-            <Link href="/terms" className="text-[#acaaae] hover:text-[#00eefc]">Terms</Link>
-            <Link href="/privacy" className="text-[#acaaae] hover:text-[#00eefc]">Privacy</Link>
+          <nav aria-label="Legal" className="flex gap-6 text-[15px]">
+            <Link href="/sms" className={navLink}>SMS</Link>
+            <Link href="/terms" className={navLink}>Terms</Link>
+            <Link href="/privacy" className={navLink}>Privacy</Link>
           </nav>
         </div>
       </header>
-      <main className="flex-1 py-14">
-        <article className="max-w-3xl mx-auto px-6">
-          <h1 className="text-4xl font-extrabold tracking-tight mb-2">{title}</h1>
-          <p className="text-sm text-[#48474b] mb-10">Last updated: {updated}</p>
-          <div className="space-y-9 text-[15px] leading-relaxed text-[#acaaae] [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-[#f3f0f4] [&_h2]:mb-3 [&_h3]:font-semibold [&_h3]:text-[#f3f0f4] [&_h3]:mt-5 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_a]:text-[#aea2ff] [&_a:hover]:underline [&_strong]:text-[#f3f0f4]">
-            {children}
-          </div>
+      <main className="flex-1 py-16">
+        <article className={wrap}>
+          <span className={`${label} text-sm text-[#FF5B00]`}>Last updated: {updated}</span>
+          <h1 className="mb-12 mt-3 text-[clamp(2rem,5vw,3rem)] font-extrabold uppercase leading-[0.98] [font-stretch:125%]">{title}</h1>
+          <div className={prose}>{children}</div>
         </article>
       </main>
-      <footer className="border-t border-[#48474b]/20 py-8 text-center text-xs text-[#48474b]">
-        <div className="flex justify-center gap-5 mb-3">
-          <Link href="/sms" className="hover:text-[#00eefc]">SMS Program</Link>
-          <Link href="/terms" className="hover:text-[#00eefc]">Terms</Link>
-          <Link href="/privacy" className="hover:text-[#00eefc]">Privacy</Link>
+      <footer className="border-t border-[#333333] py-10 text-sm text-[#A3A39E]">
+        <div className={`${wrap} flex flex-wrap items-center justify-between gap-4`}>
+          <span>&copy; {new Date().getFullYear()} Go Run Rabbit LLC &middot; Las Vegas, NV</span>
+          <div className="flex gap-6 text-[15px]">
+            <Link href="/sms" className={navLink}>SMS Program</Link>
+            <Link href="/terms" className={navLink}>Terms</Link>
+            <Link href="/privacy" className={navLink}>Privacy</Link>
+          </div>
         </div>
-        &copy; {new Date().getFullYear()} Go Run Rabbit LLC &middot; Las Vegas, NV
       </footer>
     </div>
   );

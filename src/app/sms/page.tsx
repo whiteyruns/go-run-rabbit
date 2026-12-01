@@ -44,12 +44,12 @@ export default function SmsProgramPage() {
           <div className="rounded-lg bg-[#d6452f] py-2.5 text-center font-semibold text-white">Save</div>
         </div>
 
-        <p className="mt-6 mb-2 text-[11px] uppercase tracking-[0.15em] text-[#48474b]">Screenshot of the opt-in form</p>
+        <p className="mt-6 mb-2 font-[family-name:var(--font-archivo-narrow)] text-[13px] font-bold uppercase tracking-[0.02em] text-[#A3A39E]">Screenshot of the opt-in form</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/jack-sms-optin.png"
           alt={`Jack SMS opt-in form: a mobile number field and a consent checkbox reading "${JACK_SMS_CONSENT}"`}
-          className="w-full max-w-xl rounded-xl border border-[#48474b]/40"
+          className="w-full max-w-xl border border-[#333333]"
         />
       </section>
 
