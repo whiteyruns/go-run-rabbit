@@ -535,7 +535,11 @@ export default function HomePage() {
               <p className="mb-8 mt-0 max-w-[520px] text-xl leading-normal text-[#A3A39E]">
                 A night, a venue, a sponsor deck or a platform. Tell us where the finish line is.
               </p>
-              <a href="mailto:keith@gorunrabbit.com" className={btnPrimary}>keith@gorunrabbit.com <Arrow /></a>
+              <a href="mailto:keith@gorunrabbit.com" className={btnPrimary}>
+                {/* Label is a word, not the address: Cloudflare's email obfuscation swaps a visible address
+                    for a <span>, which breaks hydration (React #418). */}
+                Contact <Arrow />
+              </a>
             </div>
             <div className="flex min-w-0 flex-[0_1_340px] justify-center" aria-hidden="true">
               <div className="relative w-[320px] max-w-full bg-white text-[#0E0E0E]">
