@@ -12,7 +12,7 @@ export function LegalPage({ title, updated, children }: { title: string; updated
         <div className="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between">
           <Link href="/" className="hover:opacity-80 transition-opacity">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/grr-wordmark.png" alt="Go Run Rabbit" className="h-6 brightness-0 invert" />
+            <img src="/brand/grr-lockup-white-on-dark.svg" alt="Go Run Rabbit" className="block h-7 w-auto" />
           </Link>
           <nav className="flex gap-5 text-xs uppercase tracking-[0.15em]">
             <Link href="/sms" className="text-[#acaaae] hover:text-[#00eefc]">SMS</Link>
