@@ -190,7 +190,7 @@ const CASES: Case[] = [
 ];
 
 // Homepage shows these six, in this order. The rest stay in CASES so they can be swapped back in.
-const FEATURED = ["F.E.E.D. — East Fremont District", "Swan Forest", "ForestHouse", "The Annex", "Prodigal Swan", "The Vegas Venues"];
+const FEATURED = ["F.E.E.D. — East Fremont District", "Corner Bar", "Feed the Block", "Swan Forest", "ForestHouse", "The Annex"];
 const WORK = FEATURED.map((t) => {
   const c = CASES.find((x) => x.title === t);
   if (!c) throw new Error(`Featured case not found: ${t}`);
