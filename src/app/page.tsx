@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Archivo, Archivo_Narrow } from "next/font/google";
 import PulseMark from "@/components/brand/PulseMark";
 import CaseSlider, { type Slide } from "@/components/home/CaseSlider";
+import WorkRing from "@/components/home/WorkRing";
 
 // Go Run Rabbit design system: https://claude.ai/artifact/5mtuxCkxG4gDisefrMFyyw
 // Night theme. Signal orange #FF5B00 is the only brand color; text on orange is always ink.
@@ -369,9 +370,10 @@ export default function HomePage() {
         {/* WORK */}
         <section id="work" className={`${wrap} py-24`}>
           <SectionHead split="Results" title="Recent work" />
+          <WorkRing items={CASES.map((c) => ({ title: c.title, category: c.category, src: c.slides[0].src }))} />
           <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-14">
             {CASES.map((c, i) => (
-              <article key={c.title} className="flex min-w-0 flex-col">
+              <article key={c.title} id={`case-${i}`} className="flex min-w-0 flex-col">
                 <CaseSlider slides={c.slides} />
                 <div className={`${label} flex justify-between gap-3 border-b-2 border-[#F4F4F1] py-2.5 text-[13px]`}>
                   <span className="text-[#FF5B00]">Split {String(i + 1).padStart(2, "0")}</span>

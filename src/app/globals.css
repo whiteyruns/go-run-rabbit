@@ -42,3 +42,30 @@ body {
   .grr-marquee-track > ul { flex-wrap: wrap; row-gap: 1.5rem; }
   .grr-marquee-track > ul[aria-hidden] { display: none; }
 }
+
+/* Go Run Rabbit: Recent work ring (homepage) */
+.grr-ring-stage { position: relative; height: 430px; perspective: 1400px; perspective-origin: 50% 0%; touch-action: pan-y; cursor: grab; user-select: none; }
+.grr-ring-stage.is-dragging { cursor: grabbing; }
+.grr-ring-tilt { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(-9deg); }
+.grr-ring { position: absolute; left: 50%; top: 120px; width: 290px; height: 181px; margin-left: -145px; transform-style: preserve-3d; }
+.grr-ring-card { position: absolute; inset: 0; padding: 0; border: 2px solid #2a2a2a; background: #111; cursor: pointer; filter: brightness(.5) saturate(.8); transition: border-color .3s, filter .3s; }
+.grr-ring-card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
+.grr-ring-card.is-front { border-color: #FF5B00; filter: none; }
+.grr-ring-card.is-back { filter: brightness(.12) saturate(.3); }
+.grr-ring-card:focus-visible { outline: 2px solid #FF5B00; outline-offset: 4px; }
+.grr-ring-floor { position: absolute; left: 10%; right: 10%; bottom: 64px; height: 2px; background: linear-gradient(90deg, transparent, #333 20%, #333 80%, transparent); }
+.grr-ring-cap { position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 16px; text-align: center; }
+.grr-ring-ctrl { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.grr-ring-ctrl button { min-width: 44px; min-height: 44px; padding: 0 16px; border: 2px solid #F4F4F1; background: none; color: #F4F4F1; cursor: pointer; font-family: var(--font-archivo-narrow); font-weight: 700; text-transform: uppercase; font-size: 16px; }
+.grr-ring-ctrl button:hover { background: #F4F4F1; color: #0E0E0E; }
+.grr-ring-ctrl button:focus-visible { outline: 2px solid #FF5B00; outline-offset: 2px; }
+.grr-ring-ctrl .is-go { background: #FF5B00; border-color: #FF5B00; color: #0E0E0E; }
+.grr-ring-ctrl .is-go:hover { background: #FF7A33; border-color: #FF7A33; color: #0E0E0E; }
+[id^="case-"] { scroll-margin-top: 96px; outline: 2px solid transparent; outline-offset: 10px; transition: outline-color .6s; }
+.grr-case-hit { outline-color: #FF5B00; }
+@media (max-width: 700px) {
+  .grr-ring-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .grr-ring-card, [id^="case-"] { transition: none; }
+}
