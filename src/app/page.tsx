@@ -119,10 +119,11 @@ const CASES: Case[] = [
   {
     category: "B2B sales platform",
     title: "F.E.E.D. — East Fremont District",
-    body: '"Rent an Entire Entertainment District." 13 venues, one contract, 100 to 15,000 guests. Landing pages built around CES, SEMA, NFR, F1 and re:Invent feed every inquiry into the cornerbar.ai pipeline, with a daily follow-up sequence and planner outreach behind it.',
+    body: '"Book the Block." 13 venues, one contract, 20 to 10,000+ guests. Landing pages built around CES, SEMA, NFR, F1 and re:Invent feed every inquiry into the cornerbar.ai pipeline, with a daily follow-up sequence and planner outreach behind it.',
     slides: [
-      { src: "/projects/efd-home-2.jpg", alt: "eastfremontdistrict.com homepage", position: "top" },
-      { src: "/projects/feed-district-map.jpg", alt: "F.E.E.D. interactive district map", position: "top" },
+      { src: "/projects/efd-ways-2026.jpg", alt: "eastfremontdistrict.com: three ways to book the block", position: "top" },
+      { src: "/projects/efd-home-2026.jpg", alt: "eastfremontdistrict.com homepage: Book the Block", position: "top" },
+      { src: "/projects/efd-rooms-2026.jpg", alt: "eastfremontdistrict.com: find a room by guest count", position: "top" },
     ],
     link: { href: "https://eastfremontdistrict.com", text: "eastfremontdistrict.com" },
   },
