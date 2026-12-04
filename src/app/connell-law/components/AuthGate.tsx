@@ -46,7 +46,7 @@ export default function AuthGate({ children }: { children: ReactNode }) {
             style={{ height: 44, padding: "0 12px", border: "1px solid #8C8476", borderRadius: 2, background: "#FFFFFF", fontSize: 16 }}
           />
         </label>
-        {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#A8261B" }}>That code didn't work. Check it and try again.</p>}
+        {error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#A8261B" }}>That code didn&apos;t work. Check it and try again.</p>}
         <button type="submit" style={{ height: 48, background: "#A94A22", color: "#FFFFFF", border: 0, borderRadius: 2, fontWeight: 600, fontSize: 15, cursor: "pointer" }}>View the proposal</button>
       </form>
     </main>
