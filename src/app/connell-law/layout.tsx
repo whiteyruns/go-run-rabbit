@@ -22,6 +22,7 @@ export default function ConnellLawLayout({ children }: { children: React.ReactNo
         .cl-scope input, .cl-scope select, .cl-scope textarea { font: inherit; }
         .cl-scope img { max-width: 100%; }
         .cl-board { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+        @media (max-width: 900px) { .cl-scope .hero-photo, .cl-scope .hero-fade { width: 100% !important; } .cl-scope .hero-fade { background: rgba(31,58,51,0.82) !important; } }
       `}</style>
       <AuthGate>
         <PitchBar />
