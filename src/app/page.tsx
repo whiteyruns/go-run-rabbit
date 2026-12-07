@@ -218,12 +218,9 @@ const SERVICES = [
   ["04", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
   ["05", "Assistants + automation", "Voice and text assistants that take notes, answer questions and book reservations. A person approves what goes out.", "Jack · Rabbit Vault"],
   ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
-];
-
-// Services with a bullet list instead of a description + proof line.
-const SERVICE_LISTS = [
-  { n: "07", title: "SEO", details: ["Site audits", "Google Business Profile", "Local search for venues", "Content and landing pages", "Monthly rankings report"] },
-  { n: "08", title: "Meta Ads", details: ["Campaign strategy", "Ad creative and copy", "Audience targeting", "Event and ticket promotion", "Weekly results report"] },
+  // No proof line yet for 07 and 08: an empty string hides it.
+  ["07", "SEO", "Local search for venues and events: site audits, Google Business Profile, landing pages, and a monthly rankings report.", ""],
+  ["08", "Meta Ads", "Facebook and Instagram campaigns for events and ticket sales: strategy, creative, targeting, and a weekly results report.", ""],
 ];
 
 const ASSISTANTS = [
@@ -419,7 +416,7 @@ export default function HomePage() {
             <ServicesAccordion
               titleClass={expanded}
               labelClass={label}
-              services={[...SERVICES.map(([n, title, description, proof]) => ({ n, title, description, proof })), ...SERVICE_LISTS]}
+              services={SERVICES.map(([n, title, description, proof]) => ({ n, title, description, proof }))}
               head={
                 <>
                   <h2 className={`${display} m-0 text-[clamp(2.5rem,4vw,3.5rem)] leading-[0.95] text-[#F4F4F1]`}>What you can hire us for</h2>
