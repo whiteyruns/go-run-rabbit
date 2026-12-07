@@ -3,6 +3,7 @@ import { Archivo, Archivo_Narrow } from "next/font/google";
 import PulseMark from "@/components/brand/PulseMark";
 import CaseSlider, { type Slide } from "@/components/home/CaseSlider";
 import WorkRing from "@/components/home/WorkRing";
+import ServicesAccordion from "@/components/home/ServicesAccordion";
 
 // Go Run Rabbit design system: https://claude.ai/artifact/5mtuxCkxG4gDisefrMFyyw
 // Night theme. Signal orange #FF5B00 is the only brand color; text on orange is always ink.
@@ -219,6 +220,12 @@ const SERVICES = [
   ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
 ];
 
+// Services with a bullet list instead of a description + proof line.
+const SERVICE_LISTS = [
+  { n: "07", title: "SEO", details: ["Site audits", "Google Business Profile", "Local search for venues", "Content and landing pages", "Monthly rankings report"] },
+  { n: "08", title: "Meta Ads", details: ["Campaign strategy", "Ad creative and copy", "Audience targeting", "Event and ticket promotion", "Weekly results report"] },
+];
+
 const ASSISTANTS = [
   ["A1", "Voice to notes", "Jack", "Talk through what's on your mind; Jack turns it into organized notes and to-dos in your inbox."],
   ["A2", "Personal voice agent", "Talk to my agent", "A voice agent on your laptop and phone that holds a conversation, books reservations and keeps notes."],
@@ -406,35 +413,22 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* SERVICES — results-board list */}
+        {/* SERVICES — side header + one-open accordion (Details reference: Revelatio, variation 03) */}
         <section id="services" className="bg-[#1A1A1A]">
           <div className={`${wrap} py-24`}>
-            <SectionHead split="Disciplines" title="What you can hire us for" sub="Six ways in. Most clients start with one and end up using three." />
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[640px] border-collapse">
-                <thead>
-                  <tr>
-                    {["#", "Discipline", "Proof"].map((h, i) => (
-                      <th key={h} scope="col" className={`${label} border-b-2 border-[#F4F4F1] pb-2.5 text-[13px] text-[#A3A39E] ${i === 2 ? "text-right" : "text-left"}`}>
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {SERVICES.map(([n, t, d, p]) => (
-                    <tr key={n}>
-                      <td className="w-16 border-b border-[#333333] py-5 align-top font-[family-name:var(--font-archivo-narrow)] text-[22px] font-bold text-[#FF5B00] tabular-nums">{n}</td>
-                      <td className="border-b border-[#333333] py-5 pr-6 align-top">
-                        <div className={`${expanded} text-2xl`}>{t}</div>
-                        <div className="mt-1.5 max-w-2xl text-base leading-normal text-[#A3A39E]">{d}</div>
-                      </td>
-                      <td className="border-b border-[#333333] py-5 text-right align-top font-[family-name:var(--font-archivo-narrow)] text-base font-semibold">{p}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <ServicesAccordion
+              titleClass={expanded}
+              labelClass={label}
+              services={[...SERVICES.map(([n, title, description, proof]) => ({ n, title, description, proof })), ...SERVICE_LISTS]}
+              head={
+                <>
+                  <h2 className={`${display} m-0 text-[clamp(2.5rem,4vw,3.5rem)] leading-[0.95] text-[#F4F4F1]`}>What you can hire us for</h2>
+                  <p className="m-0 max-w-md text-pretty text-lg leading-relaxed text-[#A3A39E]">Eight ways in. Most clients start with one and end up using three.</p>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/brand/tracks-trail-orange.svg" alt="" className="mt-2 block h-7 w-auto self-start" />
+                </>
+              }
+            />
           </div>
         </section>
 

@@ -1,0 +1,38 @@
+/* Services accordion. Mechanism from the Details reference "Revelatio" (revelatio.studio/approach):
+   one row open at a time, details reveal on a grid track. Layout: variation 03 "Side header". */
+.section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; align-items: start; }
+.head { position: sticky; top: 7rem; display: flex; flex-direction: column; gap: 1.25rem; }
+.list { display: flex; flex-direction: column; width: 100%; border-bottom: 1px solid #333333; }
+.item { position: relative; display: flex; flex-direction: column; gap: 1rem; width: 100%; padding: 2rem 0 3rem; border-top: 1px solid #333333; cursor: pointer; }
+.trigger { all: unset; display: flex; flex-direction: column; gap: 1rem; cursor: pointer; }
+.trigger:focus-visible { outline: 2px solid #FF5B00; outline-offset: 4px; }
+.answer { display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; transition: grid-template-rows 0.6s cubic-bezier(0.625, 0.05, 0, 1), opacity 0.45s ease; }
+.answer > * { min-height: 0; }
+.item[data-accordion-status="active"] .answer { grid-template-rows: 1fr; opacity: 1; }
+.arrow { display: none; color: #FF5B00; transition: transform 0.45s cubic-bezier(0.625, 0.05, 0, 1); }
+.item[data-accordion-status="active"] .arrow { transform: rotate(180deg); }
+
+/* Cursor: scrambled label over closed rows, small dot otherwise (fine pointers only). */
+.cursor { z-index: 60; pointer-events: none; padding: 1em 1em 0 .5em; position: fixed; top: 0; left: 0; opacity: 0; }
+.scramble { display: flex; align-items: center; justify-content: center; height: 2em; padding: 0 .75em; position: relative; opacity: 0; background: rgba(35, 35, 35, .6); -webkit-backdrop-filter: blur(1.5em); backdrop-filter: blur(1.5em); color: #F4F4F1; border-left: 2px solid #FF5B00; }
+.scrambleText { white-space: nowrap; font-size: 14px; }
+.circle { position: fixed; top: 0; left: 0; z-index: 61; width: 10px; height: 10px; border-radius: 50%; pointer-events: none; opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor .scramble { transition: transform .4s cubic-bezier(0.625, 0.05, 0, 1), opacity .2s ease .1s; transform: translateX(0%) scale(1) rotate(.001deg); }
+  .cursor[data-cursor="active"] .scramble { transition: transform .4s cubic-bezier(0.625, 0.05, 0, 1), opacity .2s ease 0s; opacity: 1; transform: translateX(0%) scale(1) rotate(.001deg); }
+  .cursor[data-cursor="active-edge"] .scramble { transition: transform .4s cubic-bezier(0.625, 0.05, 0, 1), opacity .2s ease 0s; opacity: 1; transform: translateX(-100%) scale(1) rotate(.001deg); }
+}
+@media (hover: none) and (pointer: coarse) { .cursor, .circle { display: none; } }
+
+@media (max-width: 991px) {
+  .section { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .head { position: static; }
+  .item { padding-right: 2rem; }
+  .arrow { display: flex; width: 1rem; position: absolute; inset: 2rem 0 auto auto; }
+  .circle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .answer, .arrow, .scramble { transition: none !important; } }
+/* Bullet-list services (SEO, Meta Ads): two columns, one on phones. */
+.details { columns: 2; column-gap: 2rem; }
+.details li { break-inside: avoid; }
+@media (max-width: 600px) { .details { columns: 1; } }
