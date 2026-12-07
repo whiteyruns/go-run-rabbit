@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import styles from "./ServicesAccordion.module.css";
+import ProofGrid from "./ProofGrid";
 
 // Services list for the homepage. Ported from the Details reference "Revelatio"
 // (https://www.details.so/inspo/revelatio-1e8867), layout variation 03 "Side header":
@@ -15,7 +16,7 @@ export type Service = { n: string; title: string; description?: string; proof?: 
 const SCRAMBLE_CHARS = "XYZxy#&@0$€£";
 const CURSOR_TEXT = "Click for details";
 
-export default function ServicesAccordion({ head, services, titleClass, labelClass }: { head: ReactNode; services: Service[]; titleClass: string; labelClass: string }) {
+export default function ServicesAccordion({ head, services, titleClass, labelClass, logos = {} }: { head: ReactNode; services: Service[]; titleClass: string; labelClass: string; logos?: Record<string, string> }) {
   const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef<HTMLDivElement>(null);
@@ -139,9 +140,11 @@ export default function ServicesAccordion({ head, services, titleClass, labelCla
                     </ul>
                   )}
                   {s.proof && (
-                    <p className={`${labelClass} mt-4 text-[15px] text-[#A3A39E]`}>
-                      Proof: <span className="text-[#F4F4F1]">{s.proof}</span>
-                    </p>
+                    <ProofGrid
+                      active={isActive}
+                      labelClass={labelClass}
+                      clients={s.proof.split(" · ").map((name) => ({ name, src: logos[name] }))}
+                    />
                   )}
                 </div>
               </div>

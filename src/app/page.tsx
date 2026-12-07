@@ -222,6 +222,18 @@ const SERVICES = [
   ["08", "Meta Ads", "Facebook and Instagram campaigns for events and ticket sales: strategy, creative, targeting, and a weekly results report.", "Corner Bar · The Annex"],
 ];
 
+// Logo files for names used in the services proof lines. Names without a file show as text.
+const PROOF_LOGOS: Record<string, string> = {
+  "El Bandido Yankee": "/clients/el-bandido-yankee.png",
+  "Experiential House": "/clients/experiential-house.png",
+  "Corner Bar": "/clients/corner-bar.png",
+  "F.E.E.D.": "/clients/feed.png",
+  ForestHouse: "/clients/forest-house.png",
+  "The Annex": "/clients/the-annex.png",
+  Pacwest: "/clients/pacwest.png",
+  "Vegas Venues": "/clients/vegas-venues.png",
+};
+
 const STATS: [string, string, string][] = [
   ["20", "", "Years in events"],
   ["13", "", "District venues"],
@@ -408,6 +420,7 @@ export default function HomePage() {
             <ServicesAccordion
               titleClass={expanded}
               labelClass={label}
+              logos={PROOF_LOGOS}
               services={SERVICES.map(([n, title, description, proof]) => ({ n, title, description, proof }))}
               head={
                 <>
