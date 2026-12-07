@@ -216,17 +216,10 @@ const SERVICES = [
   ["02", "Event production", "Concerts, festivals and activations, from concept to load-out: permits, staging, vendors, crowd plans.", "Feed the Block · ForestHouse"],
   ["03", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
   ["04", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
-  ["05", "Assistants + automation", "Voice and text assistants that take notes, answer questions and book reservations. A person approves what goes out.", "Jack · Rabbit Vault"],
+  ["05", "Assistants + automation", "Voice and text assistants that take notes, answer questions, book reservations and draft sponsorship pitches. A person approves what goes out.", "Jack · Talk to my agent · Rabbit Vault · Pitch generator"],
   ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues · Swan Forest · ForestHouse · Prodigal Swan"],
   ["07", "SEO", "Local search for venues and events: site audits, Google Business Profile, landing pages, and a monthly rankings report.", "Corner Bar · The Annex"],
   ["08", "Meta Ads", "Facebook and Instagram campaigns for events and ticket sales: strategy, creative, targeting, and a weekly results report.", "Corner Bar · The Annex"],
-];
-
-const ASSISTANTS = [
-  ["A1", "Voice to notes", "Jack", "Talk through what's on your mind; Jack turns it into organized notes and to-dos in your inbox."],
-  ["A2", "Personal voice agent", "Talk to my agent", "A voice agent on your laptop and phone that holds a conversation, books reservations and keeps notes."],
-  ["A3", "Second brain", "Rabbit Vault", "A private vault for notes, research and decisions, with an assistant that remembers the context."],
-  ["A4", "Sponsorship pitches", "Pitch generator", "Drafts brand sponsorship pitches from real venue sales data, inside the Corner Bar dashboard."],
 ];
 
 const STATS: [string, string, string][] = [
@@ -258,7 +251,7 @@ export default function HomePage() {
             <img src="/brand/grr-lockup-white-on-dark.svg" alt="Go Run Rabbit" className="block h-[34px] w-auto" />
           </Link>
           <div className="flex flex-wrap items-center gap-6 md:gap-7">
-            {[["#activations", "Activations"], ["#work", "Work"], ["#services", "Services"], ["#assistants", "Assistants"], ["#about", "About"]].map(([href, text]) => (
+            {[["#activations", "Activations"], ["#work", "Work"], ["#services", "Services"], ["#about", "About"]].map(([href, text]) => (
               <a key={href} href={href} className={`${label} hidden text-[15px] text-[#F4F4F1] no-underline hover:text-[#FF7A33] sm:inline`}>
                 {text}
               </a>
@@ -425,32 +418,6 @@ export default function HomePage() {
                 </>
               }
             />
-          </div>
-        </section>
-
-        {/* ASSISTANTS — orange band, ink text */}
-        <section id="assistants" className="bg-[#FF5B00] text-[#0E0E0E]">
-          <div className={`${wrap} py-24`}>
-            <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <span className={`${label} text-sm`}>Assistants + automation</span>
-                <h2 className={`${display} mt-2.5 text-[clamp(2.5rem,5vw,4rem)] leading-[0.95]`}>
-                  Assistants that work
-                  <br />
-                  the night shift.
-                </h2>
-              </div>
-              <p className="m-0 max-w-md text-lg leading-normal">Built for operators who think out loud between shifts. A person approves anything that goes out.</p>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-8">
-              {ASSISTANTS.map(([n, kind, t, d]) => (
-                <div key={n} className="flex min-w-0 flex-col gap-2 border-t-2 border-[#0E0E0E] pt-3.5">
-                  <span className={`${label} text-[13px]`}>{n} · {kind}</span>
-                  <h3 className={`${expanded} m-0 text-[26px] leading-[1.05]`}>{t}</h3>
-                  <p className="m-0 text-base leading-normal">{d}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </section>
 
