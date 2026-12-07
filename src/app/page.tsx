@@ -217,7 +217,7 @@ const SERVICES = [
   ["03", "Sponsorship + revenue", "Venue and event sponsorship strategy, pitch decks, and the reporting that keeps sponsors renewing.", "Feed the Block · Corner Bar"],
   ["04", "Custom software", "Dashboards, operations platforms and member systems built around how your team already works.", "Swan Forest · Corner Bar · F.E.E.D."],
   ["05", "Assistants + automation", "Voice and text assistants that take notes, answer questions and book reservations. A person approves what goes out.", "Jack · Rabbit Vault"],
-  ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues"],
+  ["06", "Websites + brand", "Sites and brand systems for venues, events and the companies behind them.", "The Annex · Pacwest · Vegas Venues · Swan Forest · ForestHouse · Prodigal Swan"],
   ["07", "SEO", "Local search for venues and events: site audits, Google Business Profile, landing pages, and a monthly rankings report.", "Corner Bar · The Annex"],
   ["08", "Meta Ads", "Facebook and Instagram campaigns for events and ticket sales: strategy, creative, targeting, and a weekly results report.", "Corner Bar · The Annex"],
 ];
