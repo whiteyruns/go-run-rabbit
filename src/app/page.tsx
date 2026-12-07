@@ -232,6 +232,7 @@ const PROOF_LOGOS: Record<string, string> = {
   "The Annex": "/clients/the-annex.png",
   Pacwest: "/clients/pacwest.png",
   "Vegas Venues": "/clients/vegas-venues.png",
+  "Swan Forest": "/clients/swan-forest.png",
 };
 
 const STATS: [string, string, string][] = [
