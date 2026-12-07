@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // 3D ring of project screenshots that opens the Recent work section.
-// Clicking the front card (or "See this project") scrolls to that project's card below (#case-N).
+// Clicking the front card (or "See this project") scrolls to that project's row below (#case-N) and opens it.
 // Hidden on phones (the project cards below cover it); reduced motion stops the auto-spin.
 
 export type RingItem = { title: string; category: string; src: string };
@@ -40,6 +40,8 @@ export default function WorkRing({ items }: { items: RingItem[] }) {
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     el.classList.add("grr-case-hit");
     window.setTimeout(() => el.classList.remove("grr-case-hit"), 1600);
+    // Recent work is an accordion: open this project's row.
+    window.dispatchEvent(new CustomEvent("grr:open-case", { detail: i }));
   }, []);
 
   useEffect(() => {

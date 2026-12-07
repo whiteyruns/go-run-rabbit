@@ -74,20 +74,6 @@ function Arrow() {
   );
 }
 
-function SectionHead({ split, title, sub }: { split: string; title: React.ReactNode; sub?: string }) {
-  return (
-    <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <span className={`${label} text-sm text-[#FF5B00]`}>{split}</span>
-        <h2 className={`${display} mt-2.5 text-[clamp(2.5rem,5vw,4rem)] leading-[0.95] text-[#F4F4F1]`}>{title}</h2>
-        {sub && <p className="mt-4 max-w-xl text-lg leading-relaxed text-[#A3A39E]">{sub}</p>}
-      </div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/tracks-trail-orange.svg" alt="" className="block h-7 w-auto" />
-    </div>
-  );
-}
-
 // ── Content ─────────────────────────────────────────────────────────
 type Case = {
   category: string;
@@ -387,18 +373,17 @@ export default function HomePage() {
 
         {/* WORK */}
         <section id="work" className={`${wrap} py-24`}>
-          <SectionHead split="Results" title="Recent work" />
-          <WorkRing items={WORK.map((c) => ({ title: c.title, category: c.category, src: c.slides[0].src }))} />
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-x-8 gap-y-14">
-            {WORK.map((c, i) => (
-              <article key={c.title} id={`case-${i}`} className="flex min-w-0 flex-col">
+          <ServicesAccordion
+            titleClass={expanded}
+            labelClass={label}
+            idPrefix="case-"
+            openEvent="grr:open-case"
+            listTop={<WorkRing items={WORK.map((c) => ({ title: c.title, category: c.category, src: c.slides[0].src }))} />}
+            services={WORK.map((c, i) => ({ n: String(i + 1).padStart(2, "0"), title: c.title, meta: c.category }))}
+            bodies={WORK.map((c) => (
+              <div key={c.title} className="flex flex-col">
                 <CaseSlider slides={c.slides} />
-                <div className={`${label} flex justify-between gap-3 border-b-2 border-[#F4F4F1] py-2.5 text-[13px]`}>
-                  <span className="text-[#FF5B00]">Split {String(i + 1).padStart(2, "0")}</span>
-                  <span className="text-right text-[#A3A39E]">{c.category}</span>
-                </div>
-                <h3 className={`${expanded} mb-2 mt-4 text-[26px] leading-[1.1]`}>{c.title}</h3>
-                <p className="m-0 text-base leading-relaxed text-[#A3A39E]">{c.body}</p>
+                <p className="m-0 mt-5 max-w-2xl text-lg leading-normal text-[#F4F4F1]">{c.body}</p>
                 {c.tag && <Tag tag={c.tag} />}
                 {c.link && (
                   <a
@@ -410,9 +395,16 @@ export default function HomePage() {
                     Visit {c.link.text}
                   </a>
                 )}
-              </article>
+              </div>
             ))}
-          </div>
+            head={
+              <>
+                <h2 className={`${display} m-0 text-[clamp(2.5rem,4vw,3.5rem)] leading-[0.95] text-[#F4F4F1]`}>Recent work</h2>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/tracks-trail-orange.svg" alt="" className="mt-2 block h-7 w-auto self-start" />
+              </>
+            }
+          />
         </section>
 
         {/* SERVICES — side header + one-open accordion (Details reference: Revelatio, variation 03) */}
